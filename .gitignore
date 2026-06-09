@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+
+# pytest
+.pytest_cache/
+
+# Docker / Fuseki data (لا ترفع بيانات Fuseki المحلية)
+fuseki-data/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
