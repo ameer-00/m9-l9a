@@ -13,7 +13,16 @@ def q1():
     Returns: 15 rows once the TTL has been extended to 15 recipes.
     """
     # TODO: write a SELECT that returns every :Recipe instance and its :name.
-    return ""
+    return """
+PREFIX : <http://aispire.example.org/recipes/>
+ 
+SELECT ?recipe ?name
+WHERE {
+    ?recipe a :Recipe ;
+            :name ?name .
+}
+ORDER BY ?recipe
+"""
 
 
 def q2():
@@ -25,8 +34,21 @@ def q2():
     via skos:altLabel. Use the SKOS disambiguation pattern from reading §7.
     """
     # TODO: write a SELECT that filters on Italian cuisine via prefLabel OR altLabel.
-    return ""
-
+    return """
+PREFIX : <http://aispire.example.org/recipes/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+ 
+SELECT DISTINCT ?recipe ?name
+WHERE {
+    ?recipe a :Recipe ;
+            :name ?name ;
+            :cuisine ?cuisine .
+    { ?cuisine skos:prefLabel "Italian" }
+    UNION
+    { ?cuisine skos:altLabel "italiano" }
+}
+ORDER BY ?recipe
+"""
 
 def q3():
     """Q3 — List recipes published after 2020 with their primary ingredient.
@@ -35,4 +57,16 @@ def q3():
     Return the ingredient resource (URI), not its label. Use FILTER (?year > 2020).
     """
     # TODO: write a SELECT joining :year, :primaryIngredient, with a year FILTER.
-    return ""
+    return """
+PREFIX : <http://aispire.example.org/recipes/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ 
+SELECT ?recipe ?ingredient
+WHERE {
+    ?recipe a :Recipe ;
+            :year ?year ;
+            :primaryIngredient ?ingredient .
+    FILTER (?year > 2020)
+}
+ORDER BY ?recipe
+"""
